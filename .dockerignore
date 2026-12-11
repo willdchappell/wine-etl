@@ -1,0 +1,8 @@
+# Keep secrets and local junk out of the image
+.env
+.venv/
+.git/
+output/
+__pycache__/
+*.py[oc]
+.vscode/

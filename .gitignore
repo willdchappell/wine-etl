@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets (database credentials)
+.env
+
+# Pipeline output (folder kept, results ignored)
+output/*
+!output/.gitkeep
+
+# Test cache
+.pytest_cache/
