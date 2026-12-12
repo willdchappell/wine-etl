@@ -21,7 +21,6 @@ docker run --rm -v "$(pwd)/output:/app/output" wine-etl
 - [Run metrics](#run-metrics)
 - [Tests](#tests)
 - [Container registry](#container-registry)
-- [Cloud run (AWS EC2)](#cloud-run-aws-ec2)
 - [Project structure](#project-structure)
 - [License](#license)
 
@@ -30,8 +29,6 @@ docker run --rm -v "$(pwd)/output:/app/output" wine-etl
 ## Architecture
 
 ![Architecture diagram](assets/architecture.png)
-
-<!-- TODO: export the diagram to assets/architecture.png -->
 
 - **Inputs:** `winequality-red.csv` and `winequality-white.csv`, which are **semicolon-separated** (`;`).
 - **Extract:** reads both files into pandas DataFrames.
@@ -234,43 +231,18 @@ The tests clear the `MONGODB_*` variables automatically, so they never write to 
 
 The image is published to the GitHub Container Registry. You can run it without cloning this repo:
 
-<!-- TODO: replace <your-github-username> everywhere below, push the image, and make the package public -->
-
 ```bash
-docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/<your-github-username>/wine-etl:v1.0.0
+docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/willdchappell/wine-etl:v1.0.0
 ```
 
 How it was published:
 ```bash
-docker build --platform linux/amd64 -t ghcr.io/<your-github-username>/wine-etl:v1.0.0 .
-echo $GITHUB_TOKEN | docker login ghcr.io -u <your-github-username> --password-stdin
-docker push ghcr.io/<your-github-username>/wine-etl:v1.0.0
+docker build --platform linux/amd64 -t ghcr.io/willdchappell/wine-etl:v1.0.0 .
+echo $GITHUB_TOKEN | docker login ghcr.io -u willdchappell --password-stdin
+docker push ghcr.io/willdchappell/wine-etl:v1.0.0
 ```
 
-`--platform linux/amd64` makes the image run on standard x86 servers such as EC2, even when it's built on an Apple-silicon Mac.
-
----
-
-## Cloud run (AWS EC2)
-
-<!-- TODO: fill in after the EC2 run and add the screenshots to assets/cloud-run/ -->
-
-The published image was pulled and run on an AWS EC2 instance (`t2.micro`, Amazon Linux 2023):
-
-```bash
-sudo dnf install -y docker && sudo systemctl start docker
-mkdir -p output
-sudo docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/<your-github-username>/wine-etl:v1.0.0
-ls output/
-head output/wine_summary.csv
-```
-
-Evidence:
-- [Pipeline run and metrics](assets/cloud-run/run.png)
-- [Output files on the instance](assets/cloud-run/output.png)
-- [Console log](assets/cloud-run/console.log)
-
-The instance was terminated after the run.
+`--platform linux/amd64` makes the image run on standard x86 machines, including most cloud servers, even when it's built on an Apple-silicon Mac.
 
 ---
 
@@ -291,7 +263,7 @@ The instance was terminated after the run.
 ├── data/                 # UCI input files (committed)
 ├── expected_output/      # what a correct run produces
 ├── output/               # results, written at runtime (mounted)
-├── assets/               # architecture diagram and cloud-run evidence
+├── assets/               # architecture diagram
 ├── Dockerfile
 ├── .dockerignore
 ├── .env.example          # database variable names (no real values)
